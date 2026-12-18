@@ -28,6 +28,7 @@ struct AluOperationResult {
 // https://en.wikipedia.org/wiki/File:ALU_block.svg
 fn ALU(opcode: AluOperationType, status: bool, a: Register, b: Register) -> AluOperationResult {
     if (opcode == AluOperationType.Add) {}
+    let result = AluOperationResult { result: 0, status: false };
     return default<AluOperationResult>();
 }
 // https://www.geeksforgeeks.org/digital-logic/half-adder-in-digital-logic/
@@ -48,7 +49,7 @@ fn ALUFullAdder(carry: bool, a: bool, b: bool) -> bool, bool {
     const sum1, carry1 = ALUHalfAdder(a, b);
 
     // second half adder
-    const sum2, carry2 = ALUHalfAdder(sum1, carry1);
+    const sum2, carry2 = ALUHalfAdder(sum1, carry);
 
     // Combine both carries, if you may ask why i don't know i just looked into the picture no judge
     return sum2, carry1 || carry2;
