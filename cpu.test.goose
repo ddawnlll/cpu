@@ -1,51 +1,77 @@
 import cpu;
 
+// a | b | sum | carry
+// --+---+-----+------
+// 0 | 0 |  0  |   0
+// 0 | 1 |  1  |   0
+// 1 | 0 |  1  |   0
+// 1 | 1 |  0  |   1
 fn TestHalfAdder() {
     var sum = false;
     var carry = false;
 
-    //                        a      b
     sum, carry = ALUHalfAdder(false, false);
-    assert(sum == false && carry == false);
+    assert(NOT(sum));
+    assert(NOT(carry));
 
     sum, carry = ALUHalfAdder(false, true);
-    assert(sum == true && carry == false);
+    assert(sum);
+    assert(NOT(carry));
 
     sum, carry = ALUHalfAdder(true, false);
-    assert(sum == true && carry == false);
+    assert(sum);
+    assert(NOT(carry));
 
     sum, carry = ALUHalfAdder(true, true);
-    assert(sum == false && carry == true);
+    assert(NOT(sum));
+    assert(carry);
 }
 
+// a | b | cin | sum | cout
+// --+---+-----+-----+-----
+// 0 | 0 |  0  |  0  |  0
+// 0 | 0 |  1  |  1  |  0
+// 0 | 1 |  0  |  1  |  0
+// 0 | 1 |  1  |  0  |  1
+// 1 | 0 |  0  |  1  |  0
+// 1 | 0 |  1  |  0  |  1
+// 1 | 1 |  0  |  0  |  1
+// 1 | 1 |  1  |  1  |  1
 fn TestFullAdder() {
     var sum = false;
     var cout = false;
 
-    //                       a      b      cin
     sum, cout = ALUFullAdder(false, false, false);
-    assert(sum == false && cout == false);
+    assert(NOT(sum));
+    assert(NOT(cout));
 
     sum, cout = ALUFullAdder(false, false, true);
-    assert(sum == true && cout == false);
+    assert(sum);
+    assert(NOT(cout));
 
     sum, cout = ALUFullAdder(false, true, false);
-    assert(sum == true && cout == false);
+    assert(sum);
+    assert(NOT(cout));
 
     sum, cout = ALUFullAdder(false, true, true);
-    assert(sum == false && cout == true);
+    assert(NOT(sum));
+    assert(cout);
 
     sum, cout = ALUFullAdder(true, false, false);
-    assert(sum == true && cout == false);
+    assert(sum);
+    assert(NOT(cout));
 
     sum, cout = ALUFullAdder(true, false, true);
-    assert(sum == false && cout == true);
+    assert(NOT(sum));
+    assert(cout);
 
     sum, cout = ALUFullAdder(true, true, false);
-    assert(sum == false && cout == true);
+    assert(NOT(sum));
+    assert(cout);
 
     sum, cout = ALUFullAdder(true, true, true);
-    assert(sum == true && cout == true);
+    assert(sum);
+    assert(cout);
 }
 
 fn main() {

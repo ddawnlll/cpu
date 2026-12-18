@@ -2,6 +2,23 @@
 // idk what should i even write it's been so long since i haven't code
 // i don't even know the goose language, this is my first project on it
 
+// Logic gates
+fn XOR(a: bool, b: bool) -> bool {
+    return a != b;
+}
+
+fn OR(a: bool, b: bool) -> bool {
+    return a || b;
+}
+
+fn NOT(a: bool) -> bool {
+    return !a;
+}
+
+fn AND(a: bool, b: bool) -> bool {
+    return a && b;
+}
+
 import std;
 // https://en.wikipedia.org/wiki/Processor_register
 struct Register {
@@ -34,10 +51,10 @@ fn ALU(opcode: AluOperationType, status: bool, a: Register, b: Register) -> AluO
 // https://www.geeksforgeeks.org/digital-logic/half-adder-in-digital-logic/
 fn ALUHalfAdder(a: bool, b: bool) -> bool, bool {
     // Sum = A XOR B
-    const sum: bool = a != b;
+    const sum: bool = XOR(a, b);
 
     // Carry = A AND B
-    const carry: bool = (a && b);
+    const carry: bool = AND(a, b);
 
     return sum, carry;
 }
@@ -52,5 +69,5 @@ fn ALUFullAdder(carry: bool, a: bool, b: bool) -> bool, bool {
     const sum2, carry2 = ALUHalfAdder(sum1, carry);
 
     // Combine both carries, if you may ask why i don't know i just looked into the picture no judge
-    return sum2, carry1 || carry2;
+    return sum2, OR(carry1, carry2);
 }
